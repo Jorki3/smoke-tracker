@@ -76,6 +76,20 @@ El proyecto es JavaScript vanilla, sin dependencias externas ni CDNs.
   Service Workers → Update) o sube la versión en `CACHE_NAME` dentro de
   `sw.js`.
 
+## Despliegue en GitHub Pages
+
+La app es un sitio 100% estático y se despliega automáticamente con GitHub
+Actions.
+
+1. En el repositorio, entra a **Settings → Pages**.
+2. En **Build and deployment → Source**, elige **GitHub Actions**.
+3. Cada `push` a la rama `main` ejecuta el workflow
+   `.github/workflows/pages.yml` y publica la app en
+   <https://jorki3.github.io/smoke-tracker/>.
+
+> Nota: GitHub Pages en repositorios privados requiere un plan de pago; en
+> repositorios públicos funciona con el plan gratuito.
+
 ## Despliegue en Netlify
 
 La app es un sitio 100% estático, así que se despliega en Netlify sin
