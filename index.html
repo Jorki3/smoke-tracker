@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#121212">
+  <meta name="description" content="Smoke Tracker — registra y entiende tus hábitos de consumo de tabaco.">
+  <title>Smoke Tracker</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Smoke Tracker</h1>
+      <p id="today-date" class="date"></p>
+    </header>
+
+    <section class="card today" aria-label="Hoy">
+      <p class="label">Cigarros hoy</p>
+      <p class="count" id="today-count">0</p>
+      <p class="since" id="time-since">Sin registros hoy</p>
+      <button id="btn-add" class="btn btn-primary" type="button">+ Registrar cigarro</button>
+    </section>
+
+    <section id="form-section" class="card form-section" hidden aria-label="Registrar cigarro">
+      <h2 id="form-title">Registrar cigarro</h2>
+      <p class="form-meta" id="form-meta"></p>
+
+      <fieldset>
+        <legend>¿Por qué estoy fumando?</legend>
+        <div class="chips" id="reasons-chips"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>¿Cómo me siento?</legend>
+        <div class="chips" id="moods-chips"></div>
+      </fieldset>
+
+      <label for="note">Nota personal (opcional)</label>
+      <textarea id="note" rows="3" placeholder="Escribe algo si quieres..."></textarea>
+
+      <div class="form-actions">
+        <button id="btn-save" class="btn btn-primary" type="button">Guardar</button>
+        <button id="btn-cancel" class="btn btn-secondary" type="button">Cancelar</button>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Estadísticas">
+      <h2>Estadísticas</h2>
+      <div class="stats-grid">
+        <div class="stat">
+          <span class="stat-value" id="avg-daily">0</span>
+          <span class="stat-label">Promedio diario (7 días)</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="avg-weekly">0</span>
+          <span class="stat-label">Promedio semanal (4 semanas)</span>
+        </div>
+      </div>
+
+      <h3>Últimos 7 días</h3>
+      <ul class="day-list" id="last-7-days"></ul>
+
+      <h3>Motivos más frecuentes</h3>
+      <ul class="top-list" id="top-reasons"></ul>
+
+      <h3>Estados de ánimo más frecuentes</h3>
+      <ul class="top-list" id="top-moods"></ul>
+
+      <h3>Horarios en los que más fumo</h3>
+      <ul class="top-list" id="top-hours"></ul>
+    </section>
+
+    <section class="card" aria-label="Historial">
+      <div class="history-head">
+        <h2>Historial</h2>
+        <button id="btn-export" class="btn btn-secondary" type="button">Exportar CSV</button>
+      </div>
+      <div id="history"></div>
+    </section>
+
+    <p class="privacy">Tus registros se guardan solo en este dispositivo (localStorage). Nada se envía a ningún servidor.</p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
